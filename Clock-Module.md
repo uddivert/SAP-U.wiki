@@ -3,6 +3,10 @@
 
 The clock timer is the clock that will be used to sync the different modules of the SAP-U CPU
 
+## Astable Mode 
+
+A 555 Timer can be used to create an oscillating clock.
+
 ## Astable Mode Model
 
 This is a model of the 555 timer using comparators, resistors, and an SR Latch.
@@ -75,3 +79,23 @@ $f = \frac{1}{T} = \frac{1.44}{(R_A + 2R_B)C}$
 The duty cycle is:
 
 $D = \frac{R_B}{R_A + R_B}$
+
+## Monostable Mode
+
+For debugging purposes, the CPU will have a method to generate a clock tick on the push of a button. The monostable mode of a 555 timer acts as a pulse generator. When a voltage is applied a pulse created. By creating a resonable size pulse, the circuit will debounce any noise from the button press and generate a single clock.
+
+This circuit depicts the configuration of a 555 timer in a monostable configuration.
+
+![Monostable 555 timer](./include/555Timer/debouncer555TimerDiagram.png)
+
+The initial state of the circuit, is difficult to find. The circuit initializes with the reset initialized, and no output.
+
+![Monostable 555 on init](./include/555Timer/debouncer555TimerDiagram_onInit.png)
+
+When upon pushing the switch, comparator 2 outputs a high. This turns on the LED, disables the discharge transistor subcircuit, and begins charging the capacitor. When the button is unpressed, Q's voltage remains high, as the SR latch retains the output.
+
+![Monostable 555 on push](./include/555Timer/debouncer555TimerDiagram-WithVoltage_onPush1.png)
+
+When the capacitor charges to a voltage of 3.3V, the top comparator outputs a reset, setting the output to 0V, and enabling the discharge circuit, discharging the capacitor.
+
+![Monostable 555 on push 2](./include/555Timer/debouncer555TimerDiagram-WithVoltage_onPush2.png)
