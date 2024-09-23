@@ -99,3 +99,25 @@ When upon pushing the switch, comparator 2 outputs a high. This turns on the LED
 When the capacitor charges to a voltage of 3.3V, the top comparator outputs a reset, setting the output to 0V, and enabling the discharge circuit, discharging the capacitor.
 
 ![Monostable 555 on push 2](./include/555Timer/debouncer555TimerDiagram-WithVoltage_onPush2.png)
+
+## Bistable Mode
+
+To allow our clock to switch from freestanding monostable clock, to a manual clock, the circuit needs to be able to switch between the two modes. This circuit is using a SPDT switch, to switch between the two clocks. However, the switch needs to be debounced, the same way the push button needed to be debounced. 
+
+While the debouncing circuit can be done using the monostable mode of a 555 timer, this circuit will debounce using the SR latch inside of the 555 timer. 
+
+By hooking up the set to one throw and reset to the other throw of the switch, an elegent debounced switch will be created with Q and Q' being the debounced outputs. Since the SR latch retains memory, voltage spikes in the set and reset pins will not change the outputs of the circuit.
+
+Let us further examine the bistable mode. W
+
+![Bistable diagram](./include/555Timer/bistable555TimerDiagram.png)
+
+We are using a break before make circuit.This means that there are three states of the circuit:
+
+1. The circuit is switched to the left terminal. During this state Q is LOW and Q' is HIGH
+![Bistable connection 1](./include/555Timer/bistable555TimerDiagram-switch_position_1.png)
+2. The circuit is transitioning between the left and the right terminal. During this state the latch preserves the output state and keeps the value to what was set previously.![Bistable transition](./include/555Timer/bistable555TimerDiagram-switch_position_1-2.png)
+3. The circuit is switched to the left terminal. During this state Q is HIGH and Q' is LOW 
+![Bistable connection 2](./include/555Timer/bistable555TimerDiagram-switch_position_2.png)
+
+Note that this debounced circuit does not get affected by the invalid state of both set and reset having a HIGH value applied to them.
