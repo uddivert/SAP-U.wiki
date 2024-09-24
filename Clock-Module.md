@@ -121,3 +121,32 @@ We are using a break before make circuit.This means that there are three states 
 ![Bistable connection 2](./include/555Timer/bistable555TimerDiagram-switch_position_2.png)
 
 Note that this debounced circuit does not get affected by the invalid state of both set and reset having a HIGH value applied to them.
+
+## Logic
+
+We have two states, the monostable state and the astable state, and upon using the value of the bistable state, we would like to be able to select which clock to use between the two of them. Additionally, we would like to add a halt line that will stop the clock. This will be used later as a software interrupt
+
+A truth table for this can be constructed
+
+| Astable | Select | Manual Pulse | Halt | Y |
+|---------|--------|--------------|------|---|
+|    0    |   0    |      0       |  0   | 0 |
+|    0    |   0    |      0       |  1   | 0 |
+|    0    |   0    |      1       |  0   | 0 |
+|    0    |   0    |      1       |  1   | 0 |
+|    0    |   1    |      0       |  0   | 0 |
+|    0    |   1    |      0       |  1   | 0 |
+|    0    |   1    |      1       |  0   | 1 |
+|    0    |   1    |      1       |  1   | 0 |
+|    1    |   0    |      0       |  0   | 1 |
+|    1    |   0    |      0       |  1   | 0 |
+|    1    |   0    |      1       |  0   | 1 |
+|    1    |   0    |      1       |  1   | 0 |
+|    1    |   1    |      0       |  0   | 0 |
+|    1    |   1    |      0       |  1   | 0 |
+|    1    |   1    |      1       |  0   | 1 |
+|    1    |   1    |      1       |  1   | 0 |
+
+In sum of products form, this truth table can be represent with this equation
+
+$Y = \text{Select} \cdot \text{Manual Pulse} \cdot \overline{\text{Halt}} + \text{Astable} \cdot \overline{\text{Select}} \cdot \overline{\text{Halt}}$
