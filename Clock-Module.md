@@ -150,3 +150,10 @@ A truth table for this can be constructed
 In sum of products form, this truth table can be represent with this equation
 
 $Y = \text{Select} \cdot \text{Manual Pulse} \cdot \overline{\text{Halt}} + \text{Astable} \cdot \overline{\text{Select}} \cdot \overline{\text{Halt}}$
+
+References
+- Ben Eater.  Astable 555 timer - 8-bit computer clock - part 1 . Retrieved from https://youtu.be/kRlSFm519Bo?si=XD417lxAupJH6TGh
+- Ben Eater.  Monostable 555 timer - 8-bit computer clock - part 2 . Retrieved from https://youtu.be/81BgFhm2vz8?si=_IT1O-pS5MFC7If8
+- Ben Eater.  Monostable 555 timer - 8-bit computer clock - part 3 . Retrieved from https://youtu.be/WCwJNnx36Rk?si=WNkDdc_Ro8JUbo82
+- Ben Eater. Clock logic - 8-bit computer clock - part 4  Retrieved from https://youtu.be/SmQ5K7UQPMM?si=Uzo3-C4FuD9jof3r
+- Texas Instruments. LM5554  Retrieved from https://www.ti.com/lit/ds/symlink/lm555.pdf
